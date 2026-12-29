@@ -1,77 +1,57 @@
-exports.getConfigFields = function () {
+export const DEFAULT_PORT = 80
+export const DEFAULT_POLLING = 500
+export const MIN_POLLING = 100
+
+export function getConfigFields() {
 	return [
 		{
 			type: 'textinput',
 			id: 'host',
-			label: 'Target IP',
-			width: 5,
-			// regex: self.REGEX_IP
+			label: 'Address of the device',
+			width: 8,
+			default: '',
+			minLength: 1,
 		},
 		{
-			type: 'textinput',
+			type: 'number',
 			id: 'httpPort',
-			label: 'HTTP Port (Default: 80)',
+			label: 'HTTP port',
 			width: 4,
-			default: 80,
-			regex: this.REGEX_PORT,
-		},
-		{
-			type: 'text',
-			id: 'info',
-			width: 12,
-			label: 'Information',
-			value:
-				'Please fill out "Username" and "Password" if you have set "Web Access Authentication" to "Enabled" on your device. <br />Otherwise please leave it empty.',
+			default: DEFAULT_PORT,
+			min: 1,
+			max: 65535,
 		},
 		{
 			type: 'textinput',
 			id: 'username',
-			label: 'Username (Default: admin)',
+			label: 'Username',
+			description: 'Leave the username and password empty if authentication is off on the device',
 			width: 6,
 			default: '',
 		},
 		{
-			type: 'textinput',
+			type: 'secret-text',
 			id: 'password',
-			label: 'Password (Default: admin)',
+			label: 'Password',
 			width: 6,
-			default: '',
 		},
-		{
-			type: 'text',
-			id: 'info',
-			width: 12,
-			label: 'Information',
-			value:
-				'Please Check the box below, if you have set "XML/HTTP API Authentication" to "Enabled" on your device. (Default is OFF)',
-		},
-
 		{
 			type: 'checkbox',
-			label: 'XML/HTTP API Authentication',
 			id: 'api_auth',
-			width: 4,
+			label: 'XML/HTTP API authentication',
+			description: 'Turn this on if it is enabled on the device',
+			width: 6,
 			default: false,
 		},
 		{
-			type: 'text',
-			id: 'apiPollInfo',
-			width: 12,
-			label: 'API Poll Interval warning',
-			value:
-				'Adjusting the API Polling Interval can impact performance. <br />' +
-				'A lower invterval allows for more responsive feedback, but may impact CPU usage. <br />' +
-				'See the help section for more details.',
-		},
-		{
-			type: 'textinput',
+			type: 'number',
 			id: 'apiPollInterval',
-			label: 'API Polling interval (ms) (default: 500, min: 250)',
-			width: 12,
-			default: 500,
-			min: 250,
-			max: 10000,
-			regex: this.REGEX_NUMBER,
+			label: 'Polling interval (ms)',
+			description: '250 or more is recommended. 0 reads the state only at the start and after each action.',
+			width: 6,
+			default: DEFAULT_POLLING,
+			min: 0,
+			max: 3_600_000,
 		},
 	]
 }

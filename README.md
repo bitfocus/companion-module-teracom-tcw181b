@@ -1,19 +1,16 @@
 # companion-module-teracom-tcw181b
 
-See HELP.md and LICENSE
+Bitfocus Companion module. Controls the relays of a Teracom TCW181B-CM Ethernet relay module.
 
-**V0.0.1**
+See [HELP.md](./companion/HELP.md), [CHANGELOG.md](./companion/CHANGELOG.md) and [LICENSE](./LICENSE).
 
-- Frist Upload
-- Includes all HTTP based functions in the API
-- Supports Status Varibles on the whole setup
+## Development
 
-**V1.0.0**
+Requires Node.js 26 and Yarn 4 (via corepack).
 
-- First release
-- Added Feedbacks
-- Updated / New presets with feedbacks
-
-**V1.0.1**
-
-- Converted Feedbacks to Boolean Feedbacks for more flexibility
+```sh
+yarn install
+yarn format    # prettier
+yarn test
+yarn package   # build the module package
+```
